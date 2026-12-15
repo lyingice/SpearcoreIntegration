@@ -26,15 +26,18 @@
 | --- | --- | --- | --- |
 | 更好的末地（BetterEnd） | 完全支持 | 完全支持 | 3 把矛 + 3 个矛头 |
 | 更好的下界（BetterNether） | 完全支持 | 完全支持 | 4 把矛 |
-| 暮色森林（The Twilight Forest） | 计划中 | 计划中 | — |
+| 暮色森林（The Twilight Forest） | 完全支持 | 完全支持 | 4 把矛：铁木 / 钢叶 / 骑士金属 / 炽铁 |
 | 天境（The Aether） | 无对应版本（Forge） | 计划中 | 1.20.1 官方只有 Fabric/NeoForge 构建 |
-| 高级下界合金（Advanced Netherite） | 计划中 | 计划中 | — |
+| 高级下界合金（Advanced Netherite） | 完全支持 | 完全支持 | 4 把矛：下界合金-铁 / 金 / 绿宝石 / 钻石 |
 | 幽邃黑暗（Deeper and Darker） | 计划中 | 计划中 | — |
 | 生于混沌（Born in Chaos） | 计划中 | 计划中 | — |
-| 龙战利品（DragonLoot） | 计划中 | 计划中 | Forge 1.20.1 / NeoForge 1.21.1 均有构建 |
-| 冰火传说社区版（Ice and Fire: CE） | 计划中 | 计划中 | — |
-| 末影合金（Enderite Mod） | 计划中 | 计划中 | — |
+| 龙战利品（DragonLoot） | 完全支持 | 完全支持 | 龙鳞矛 |
+| 冰火传说社区版（Ice and Fire: CE） | 完全支持 | 完全支持 | 3 把龙钢矛：火 / 冰 / 闪电 |
+| 末影合金（Enderite Mod） | 完全支持 | 完全支持 | 末影合金矛 |
 | All the Ores | 计划中 | 计划中 | — |
+
+目前已完全支持 **7 个联动模组**，共 **20 把矛 + 3 个矛头**；天境 1.21.1、幽邃黑暗、生于混沌、
+All the Ores 仍在计划中，其中天境 1.20.1 没有 Forge 构建。
 
 ### 状态说明
 
@@ -42,28 +45,36 @@
 - **计划中**：已列入联动计划，尚未实现。
 - **无对应版本**：上游模组在该加载器/版本没有可用构建。
 
-## 已实现：BetterEnd / BetterNether
+## 已实现联动
 
 | 来源 | 长矛 |
 | --- | --- |
 | BetterEnd | 塔拉斯金矛（Thallasium）、终末合金矛（Terminite）、太古合金矛（Aeternium） |
 | BetterEnd | 塔拉斯金矛头、终末合金矛头、太古合金矛头 |
 | BetterNether | 辛辛那金矛（Cincinnasite）、镶钻辛辛那金矛、下界红宝石矛、烈焰红宝石矛 |
+| The Twilight Forest | 铁木矛（Ironwood）、钢叶矛（Steeleaf）、骑士金属矛（Knightmetal）、炽铁矛（Fiery） |
+| Advanced Netherite | 下界合金-铁矛、下界合金-金矛、下界合金-绿宝石矛、下界合金-钻石矛 |
+| DragonLoot | 龙鳞矛（Dragon Spear） |
+| Ice and Fire: Community Edition | 龙钢火矛、龙钢冰矛、龙钢闪电矛 |
+| Enderite Mod | 末影合金矛（Enderite Spear） |
 
-- 物品注册在 `spearcore_integration:*`，创造栏为「长矛核心集成：长矛」。
+- 共 **20 把矛 + 3 个矛头**，注册在 `spearcore_integration:*`，创造栏为「长矛核心集成：长矛」。
 - 数值映射到 SpearCore 的 `BaseSpearItem` / `SpearStats`：耐久、蓄力/伤害倍率、延迟和三段条件
-  均来自 BetterEnd / BetterNether 的高版本实现。
-- 烈焰红宝石矛会自带 `betternether:ruby_fire`。
+  均来自各联动模组的高版本实现。
+- 烈焰红宝石矛会自带 `betternether:ruby_fire`；炽铁矛保留动态纹理。
 - 配方：
   - BetterEnd：铁砧制作矛头 → 锻造模板组装 → 熔炼/高炉回收。
   - BetterNether：工作台斜向合成 → 锻造模板升级。
-  - 配方都带 `mod_loaded` 条件，只有安装对应模组时才会加载。
+  - Twilight Forest / Advanced Netherite / Ice and Fire / Enderite / DragonLoot：按各自材料体系
+    移植合成/锻造/升级配方。
+  - 全部配方带 `mod_loaded` 条件，只有安装对应模组时才会加载。
 - 物品加入 `spearcore:spears` / `minecraft:spears`，并使用 `repair/*` 标签作为修理材料。
 
 ## 安装
 
 1. 安装对应版本的 **SpearCore**（必需前置）。
-2. 可选：安装 **BetterEnd** 和/或 **BetterNether**（只有安装后对应配方才会生效）。
+2. 可选：安装任意已支持的联动模组：BetterEnd、BetterNether、The Twilight Forest、
+   Advanced Netherite、DragonLoot、Ice and Fire: CE、Enderite Mod。只有安装后对应配方才会生效。
 3. 把本模组的 jar 放进 `mods/`：
    - Forge 1.20.1：`spearcore_integration-forge-1.20.1-*.jar`
    - NeoForge 1.21.1：`spearcore_integration-neoforge-1.21.1-*.jar`
@@ -108,6 +119,9 @@ reference/         # 参考模组、运行前置、高版本 jar（jar 不提交
 - **BetterEnd / BetterNether**：BetterX Team、paulevsGitch 与 New Dawn 维护者 Raijin（Reijin2312）。
   本模组移植的长矛纹理、模型和配方来自其 MIT 许可的上游项目；完整版权与许可文本见
   [NOTICE.md](NOTICE.md)。
+- **The Twilight Forest、Advanced Netherite、DragonLoot、Ice and Fire: Community Edition、
+  Enderite Mod**：名称、物品与配方概念归各自作者所有；本仓库提供的是非官方联动实现，
+  与上游无隶属关系。
 - 本模组代码许可证目前为 `All Rights Reserved`（占位），发布前请按实际情况调整。
 
 源码：<https://github.com/lyingice/SpearcoreIntegration>

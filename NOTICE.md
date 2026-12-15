@@ -57,3 +57,18 @@ The upstream `LICENSE.ASSETS` files mark some assets as CC BY-NC-SA 4.0. The spe
 here are not among the listed files; they remain under the MIT license above. Upstream requests
 the attribution "Team BetterX". This port is unofficial and is not endorsed by the upstream
 authors.
+
+## Other supported mods
+
+This project also provides unofficial compatibility for:
+
+- The Twilight Forest
+- Advanced Netherite
+- DragonLoot
+- Ice and Fire: Community Edition
+- Enderite Mod
+
+Their names, item concepts and any derived assets belong to their respective authors. This project
+is not affiliated with or endorsed by them. Check each upstream project's license before
+redistributing derived assets.
+
