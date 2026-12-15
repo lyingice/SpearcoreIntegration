@@ -1,6 +1,6 @@
 {
   "parent": "spearcore:item/spear_in_hand_base",
   "textures": {
-    "layer0": "spearcore_integration:item/aeternium_spear_in_hand"
+    "layer0": "betterend:item/aeternium_spear_in_hand"
   }
 }

@@ -8,19 +8,19 @@
     "gui": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/cincinnasite_spear"
+        "layer0": "betternether:item/cincinnasite_spear"
       }
     },
     "fixed": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/cincinnasite_spear"
+        "layer0": "betternether:item/cincinnasite_spear"
       }
     },
     "ground": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/cincinnasite_spear"
+        "layer0": "betternether:item/cincinnasite_spear"
       }
     }
   }

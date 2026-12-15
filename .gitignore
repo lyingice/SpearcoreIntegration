@@ -37,3 +37,5 @@ reference/deps/**/*.jar
 
 # 高版本参考 jar（仅用于生成资源，不提交）
 reference/high/**/*.jar
+/reference/
+/tools/

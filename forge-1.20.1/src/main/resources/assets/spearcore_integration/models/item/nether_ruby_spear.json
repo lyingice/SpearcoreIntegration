@@ -8,19 +8,19 @@
     "gui": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/nether_ruby_spear"
+        "layer0": "betternether:item/nether_ruby_spear"
       }
     },
     "fixed": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/nether_ruby_spear"
+        "layer0": "betternether:item/nether_ruby_spear"
       }
     },
     "ground": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/nether_ruby_spear"
+        "layer0": "betternether:item/nether_ruby_spear"
       }
     }
   }

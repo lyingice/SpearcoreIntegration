@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "spearcore_integration:netherite_emerald_spear",
-    "spearcore_integration:netherite_diamond_spear"
+    { "id": "spearcore_integration:netherite_emerald_spear", "required": false },
+    { "id": "spearcore_integration:netherite_diamond_spear", "required": false }
   ]
 }

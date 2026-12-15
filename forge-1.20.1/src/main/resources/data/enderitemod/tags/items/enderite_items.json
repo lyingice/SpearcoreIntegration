@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "spearcore_integration:enderite_spear"
+    { "id": "spearcore_integration:enderite_spear", "required": false }
   ]
 }

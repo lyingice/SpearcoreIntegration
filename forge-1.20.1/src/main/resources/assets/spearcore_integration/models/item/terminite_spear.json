@@ -8,19 +8,19 @@
     "gui": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/terminite_spear"
+        "layer0": "betterend:item/terminite_spear"
       }
     },
     "fixed": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/terminite_spear"
+        "layer0": "betterend:item/terminite_spear"
       }
     },
     "ground": {
       "parent": "item/generated",
       "textures": {
-        "layer0": "spearcore_integration:item/terminite_spear"
+        "layer0": "betterend:item/terminite_spear"
       }
     }
   }

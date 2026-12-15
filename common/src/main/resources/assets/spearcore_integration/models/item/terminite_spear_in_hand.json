@@ -1,6 +1,6 @@
 {
   "parent": "spearcore:item/spear_in_hand_base",
   "textures": {
-    "layer0": "spearcore_integration:item/terminite_spear_in_hand"
+    "layer0": "betterend:item/terminite_spear_in_hand"
   }
 }
