@@ -9,6 +9,9 @@
 | `forge-1.20.1` | `spearcore-1.20.1-forge-3.2.1.jar` |
 | `neoforge-1.21.1` | `spearcore-1.21.1-neo-3.2.2.jar` |
 
+也可以直接运行 `python .github/scripts/fetch_spearcore.py`，脚本会按 `gradle.properties` 里的版本
+从 Modrinth 下载这两个 jar 到 `libs/` 并校验 SHA1（CI 也使用同一脚本）。
+
 本机来源：
 
 - `C:/Users/12501/MCreatorWorkspaces/spearcore-1.20.1/build/libs/spearcore-1.20.1-forge-3.2.1.jar`

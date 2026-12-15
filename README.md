@@ -82,7 +82,8 @@ All the Ores 仍在计划中，其中天境 1.20.1 没有 Forge 构建。
 ## 构建
 
 ```bash
-# 1. 按 libs/README.md 放入两个 SpearCore jar
+# 1. 获取 SpearCore 依赖（从 Modrinth 下载到 libs/，也可按 libs/README.md 手动放入）
+python .github/scripts/fetch_spearcore.py
 # 2. 构建
 ./gradlew build
 ```
@@ -101,6 +102,12 @@ All the Ores 仍在计划中，其中天境 1.20.1 没有 Forge 构建。
 
 `runClient` 会自动加载 `reference/mods` 与 `reference/deps` 下的参考模组；这些 jar 不提交到仓库。
 如需服务端联调，可加 `-PwithReferenceServer`。
+
+## 发布
+
+推送版本标签并发布 GitHub Release 后，[`.github/workflows/publish.yml`](.github/workflows/publish.yml)
+会自动构建并通过 mc-publish 上传 Modrinth 与 CurseForge；需要配置的 Secrets 和发布流程见
+[PUBLISHING.md](PUBLISHING.md)。
 
 ## 项目结构
 

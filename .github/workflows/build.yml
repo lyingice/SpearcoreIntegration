@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Forge 1.20.1 + NeoForge 1.21.1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17 and 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Point Gradle toolchains at CI JDKs
+        shell: bash
+        run: |
+          sed -i "s|^org.gradle.java.installations.paths=.*|org.gradle.java.installations.paths=${JAVA_HOME_17_X64},${JAVA_HOME_21_X64}|" gradle.properties
+          grep '^org.gradle.java.installations' gradle.properties
+
+      - name: Fetch SpearCore dependencies
+        run: python3 .github/scripts/fetch_spearcore.py
+
+      - name: Build
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v7
+        with:
+          name: spearcore-integration-jars
+          path: |
+            forge-1.20.1/build/libs/spearcore_integration-forge-*.jar
+            neoforge-1.21.1/build/libs/spearcore_integration-neoforge-*.jar
+          if-no-files-found: error
