@@ -122,6 +122,6 @@ reference/         # 参考模组、运行前置、高版本 jar（jar 不提交
 - **The Twilight Forest、Advanced Netherite、DragonLoot、Ice and Fire: Community Edition、
   Enderite Mod**：名称、物品与配方概念归各自作者所有；本仓库提供的是非官方联动实现，
   与上游无隶属关系。
-- 本模组代码许可证目前为 `All Rights Reserved`（占位），发布前请按实际情况调整。
+- **许可**：本模组代码采用 [MIT](LICENSE)；纹理、模型等美术资产采用 [CC BY 4.0](LICENSE-ASSETS.md)。从 BetterEnd / BetterNether 移植的内容保留上游 MIT 版权与许可声明，详见 [NOTICE.md](NOTICE.md)。
 
 源码：<https://github.com/lyingice/SpearcoreIntegration>

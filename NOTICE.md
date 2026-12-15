@@ -1,5 +1,11 @@
 # Third-party notices
 
+## Licensing overview
+
+- Source code in this repository is licensed under the MIT License (see `LICENSE`).
+- Original visual assets (textures, item models, icons, etc.) are licensed under CC BY 4.0 (see `LICENSE-ASSETS.md`).
+- Files ported from BetterEnd: New Dawn / BetterNether: New Dawn retain the upstream MIT license and attribution reproduced below.
+
 ## BetterEnd / BetterNether spear port
 
 This project ports the spear items, textures, models, and recipe data that BetterEnd: New Dawn
