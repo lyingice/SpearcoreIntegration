@@ -1,0 +1,107 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+version = "${mc_1211}-${mod_version}"
+base {
+    archivesName = 'spearcore_integration-neoforge'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    parchment {
+        mappingsVersion = parchment_mappings_version
+        minecraftVersion = parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "spearcore_integration" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// 把共享源码直接并入本模块的 main source set。
+// FML 在开发环境只加载模组自身输出中的类，单纯 implementation project(':common')
+// 会在 runClient / runServer 时抛 NoClassDefFoundError；源码并入后开发与发布行为一致。
+sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+sourceSets.main.resources.srcDir rootProject.file('common/src/main/resources')
+
+configurations {
+    // runClient 用的参考模组（纹理参考 + 运行前置），不进入发布 jar
+    referenceMods
+}
+
+dependencies {
+    // SpearCore 1.21.1（本地 jar，构建前需放到根目录 libs/，见 libs/README.md）
+    // NeoForge 1.20.5+ 运行时使用 Mojang 官方名，本地 jar 不需要 fg.deobf
+    compileOnly files("${rootDir}/libs/spearcore-1.21.1-neo-${spearcore_1211_version}.jar")
+    runtimeOnly files("${rootDir}/libs/spearcore-1.21.1-neo-${spearcore_1211_version}.jar")
+
+    referenceMods fileTree(rootProject.file('reference/mods/1.21.1')) {
+        include '*.jar'
+    }
+    referenceMods fileTree(rootProject.file('reference/deps/1.21.1')) {
+        include '*.jar'
+    }
+}
+
+tasks.matching { it.name == 'runClient' }.configureEach {
+    classpath += configurations.referenceMods
+}
+
+// 可选：让 runServer 也加载参考模组，便于验证配方/标签
+// ./gradlew :neoforge-1.21.1:runServer -PwithReferenceServer
+if (project.hasProperty('withReferenceServer')) {
+    tasks.matching { it.name == 'runServer' }.configureEach {
+        classpath += configurations.referenceMods
+    }
+}
+
+def resourceProperties = [
+        mod_id                : mod_id,
+        mod_name              : mod_name,
+        mod_version           : mod_version,
+        mod_license           : mod_license,
+        mod_authors           : mod_authors,
+        mod_description       : mod_description,
+        spearcore_min_version : spearcore_min_version
+]
+
+tasks.named('processResources') {
+    inputs.properties(resourceProperties)
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand(resourceProperties)
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+                'Implementation-Title': mod_name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': mod_group_id
+        )
+    }
+}

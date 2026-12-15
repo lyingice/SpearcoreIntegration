@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+.eclipse/
+
+# 运行目录与日志
+run/
+runs/
+logs/
+*.log
+
+# 本地第三方 jar（保留说明文件）
+libs/*.jar
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 参考模组 jar（体积大，不提交）
+reference/mods/**/*.jar
+reference/deps/**/*.jar
+
+# 临时文件
+.tmp/
+
+# 高版本参考 jar（仅用于生成资源，不提交）
+reference/high/**/*.jar

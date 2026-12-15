@@ -1,0 +1,139 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle'
+    id 'org.spongepowered.mixin'
+}
+
+version = "${mc_1201}-${mod_version}"
+base {
+    archivesName = 'spearcore_integration-forge'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: mc_1201
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods {
+                spearcore_integration {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods {
+                spearcore_integration {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+mixin {
+    // 1.20.1 生产环境使用 SRG 名，必须由 Mixin AP 生成 refmap
+    add sourceSets.main, 'spearcore_integration.refmap.json'
+    config 'spearcore_integration.mixins.json'
+}
+
+// 把共享源码直接并入本模块的 main source set。
+// FML 在开发环境只加载模组自身输出中的类，单纯 implementation project(':common')
+// 会在 runClient / runServer 时抛 NoClassDefFoundError；源码并入后开发与发布行为一致。
+sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+sourceSets.main.resources.srcDir rootProject.file('common/src/main/resources')
+
+// runClient 用的参考模组（纹理参考 + 运行前置）。
+// 1.20.1 的天境只有 NeoForge 构建，不能进 Forge 客户端，单独排除。
+def referenceModDirs = [
+        rootProject.file('reference/mods/1.20.1'),
+        rootProject.file('reference/deps/1.20.1')
+]
+def referenceModJars = referenceModDirs.findAll { it.isDirectory() }.collectMany { dir ->
+    fileTree(dir) {
+        include '*.jar'
+        exclude 'aether-1.20.1-*-neoforge.jar'
+    }.files
+}.sort { it.name }
+
+configurations {
+    referenceMods
+}
+
+repositories {
+    // ForgeGradle 6 的 fg.deobf 无法处理 files(...) 依赖，必须通过 flatDir 坐标声明
+    flatDir {
+        dirs rootProject.file('libs'), rootProject.file('reference/mods/1.20.1'), rootProject.file('reference/deps/1.20.1')
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${mc_1201}-${forge_version}"
+
+    // SpearCore 1.20.1（本地 jar，构建前需放到根目录 libs/，见 libs/README.md）
+    // flatDir 会忽略 group/version，按 name 查找 spearcore-1.20.1-forge-3.2.1.jar
+    compileOnly fg.deobf("local:spearcore-1.20.1-forge-${spearcore_1201_version}:1.0")
+    runtimeOnly fg.deobf("local:spearcore-1.20.1-forge-${spearcore_1201_version}:1.0")
+
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // 参考模组和前置需要反混淆后才能进 Forge 开发客户端
+    referenceModJars.each { jar ->
+        referenceMods fg.deobf("local:${jar.name.substring(0, jar.name.length() - 4)}:1.0")
+    }
+}
+
+tasks.matching { it.name == 'runClient' }.configureEach {
+    classpath += configurations.referenceMods
+}
+
+// 可选：让 runServer 也加载参考模组，便于验证配方/标签
+// ./gradlew :forge-1.20.1:runServer -PwithReferenceServer
+if (project.hasProperty('withReferenceServer')) {
+    tasks.matching { it.name == 'runServer' }.configureEach {
+        classpath += configurations.referenceMods
+    }
+}
+
+def resourceProperties = [
+        mod_id                 : mod_id,
+        mod_name               : mod_name,
+        mod_version            : mod_version,
+        mod_license            : mod_license,
+        mod_authors            : mod_authors,
+        mod_description        : mod_description,
+        spearcore_min_version  : spearcore_min_version
+]
+
+tasks.named('processResources') {
+    inputs.properties(resourceProperties)
+    filesMatching(['META-INF/mods.toml']) {
+        expand(resourceProperties)
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes(
+                'Implementation-Title': mod_name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': mod_group_id
+        )
+    }
+
+    // 1.20.1 生产环境需要 SRG 重混淆；增量构建有时会跳过，强制每次 jar 后执行
+    finalizedBy 'reobfJar'
+}

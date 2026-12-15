@@ -1,0 +1,28 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "dragonloot"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smithing_transform",
+        "template": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        },
+        "base": {
+          "item": "spearcore:netherite_spear"
+        },
+        "addition": {
+          "item": "dragonloot:dragon_scale"
+        },
+        "result": {
+          "item": "spearcore_integration:dragon_spear"
+        }
+      }
+    }
+  ]
+}

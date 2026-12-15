@@ -1,0 +1,36 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "spear",
+        "key": {
+          "#": {
+            "item": "twilightforest:steeleaf_ingot"
+          },
+          "I": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "  #",
+          " I ",
+          "I  "
+        ],
+        "result": {
+          "item": "spearcore_integration:steeleaf_spear",
+          "type": "minecraft:item_nbt",
+          "nbt": "{Enchantments:[{id:\"minecraft:looting\",lvl:2s}]}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smithing_transform",
+        "template": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        },
+        "base": {
+          "item": "spearcore:netherite_spear"
+        },
+        "addition": {
+          "tag": "advancednetherite:upgrade_to_netherite_iron"
+        },
+        "result": {
+          "item": "spearcore_integration:netherite_iron_spear"
+        }
+      }
+    }
+  ]
+}

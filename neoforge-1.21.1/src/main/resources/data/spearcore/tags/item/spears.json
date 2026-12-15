@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "spearcore_integration:thallasium_spear",
+    "spearcore_integration:terminite_spear",
+    "spearcore_integration:aeternium_spear",
+    "spearcore_integration:cincinnasite_spear",
+    "spearcore_integration:cincinnasite_spear_diamond",
+    "spearcore_integration:nether_ruby_spear",
+    "spearcore_integration:flaming_ruby_spear",
+    "spearcore_integration:steeleaf_spear",
+    "spearcore_integration:ironwood_spear",
+    "spearcore_integration:knightmetal_spear",
+    "spearcore_integration:fiery_spear",
+    "spearcore_integration:netherite_iron_spear",
+    "spearcore_integration:netherite_gold_spear",
+    "spearcore_integration:netherite_emerald_spear",
+    "spearcore_integration:netherite_diamond_spear",
+    "spearcore_integration:enderite_spear",
+    "spearcore_integration:dragon_spear",
+    "spearcore_integration:dragonsteel_fire_spear",
+    "spearcore_integration:dragonsteel_ice_spear",
+    "spearcore_integration:dragonsteel_lightning_spear"
+  ]
+}

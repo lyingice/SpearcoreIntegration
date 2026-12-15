@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "spear",
+        "key": {
+          "#": {
+            "item": "twilightforest:knightmetal_ingot"
+          },
+          "I": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "  #",
+          " I ",
+          "I  "
+        ],
+        "result": {
+          "item": "spearcore_integration:knightmetal_spear"
+        }
+      }
+    }
+  ]
+}

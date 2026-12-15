@@ -1,0 +1,25 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:blasting",
+        "category": "misc",
+        "cookingtime": 100,
+        "experience": 0,
+        "ingredient": {
+          "item": "spearcore_integration:thallasium_spear"
+        },
+        "result": {
+          "item": "betterend:thallasium_nugget"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "spearcore_integration:netherite_iron_spear"
+  },
+  "addition": {
+    "tag": "advancednetherite:upgrade_to_netherite_gold"
+  },
+  "result": {
+    "id": "spearcore_integration:netherite_gold_spear"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ]
+}

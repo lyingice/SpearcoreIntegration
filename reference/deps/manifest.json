@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-12-14T10:14:08+0800",
+  "note": "Runtime dependencies for reference mods; not committed to git.",
+  "mods": {
+    "1.20.1": [
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/bclib-forge",
+        "version": "20.0.21",
+        "loader": "forge",
+        "file": "bclib-20.0.21.jar",
+        "size": 2264337,
+        "sha1": "8dfef1020e08a92a8325b08376a22f040cabb562",
+        "downloads": [
+          "https://cdn.modrinth.com/data/obMZk452/versions/A9zwXpvG/bclib-20.0.21.jar"
+        ],
+        "mod_ids": [
+          "bclib"
+        ],
+        "release_version": "20.0.21",
+        "metadata_version": "20.0.21",
+        "cn": "BCLib (Before Dawn / New Dawn)",
+        "title": "BCLib (Before Dawn / New Dawn)",
+        "key": "bclib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/wunderlib-forge",
+        "version": "20.0.2",
+        "loader": "forge",
+        "file": "WunderLib-20.0.2.jar",
+        "size": 225570,
+        "sha1": "cb5f541dd6a0cf2f46449ec8e372daf65229ff28",
+        "downloads": [
+          "https://cdn.modrinth.com/data/5T56XRUO/versions/QIkUc6U9/WunderLib-20.0.2.jar"
+        ],
+        "mod_ids": [
+          "wunderlib"
+        ],
+        "release_version": "20.0.2",
+        "metadata_version": "20.0.2",
+        "cn": "WunderLib (Before Dawn / New Dawn)",
+        "title": "WunderLib (Before Dawn / New Dawn)",
+        "key": "wunderlib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/architectury-api",
+        "version": "9.2.14",
+        "loader": "forge",
+        "file": "architectury-9.2.14-forge.jar",
+        "size": 580602,
+        "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+        "downloads": [
+          "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar"
+        ],
+        "mod_ids": [
+          "architectury"
+        ],
+        "release_version": "9.2.14+forge",
+        "metadata_version": "9.2.14",
+        "cn": "Architectury API",
+        "title": "Architectury API",
+        "key": "architectury",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/geckolib",
+        "version": "4.8.6",
+        "loader": "forge",
+        "file": "geckolib-forge-1.20.1-4.8.6.jar",
+        "size": 1045192,
+        "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
+        "downloads": [
+          "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar"
+        ],
+        "mod_ids": [
+          "geckolib"
+        ],
+        "release_version": "4.8.6",
+        "metadata_version": "4.8.6",
+        "cn": "GeckoLib",
+        "title": "GeckoLib",
+        "key": "geckolib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/jupiter",
+        "version": "2.3.7",
+        "loader": "forge",
+        "file": "jupiter-2.3.7-1.20.1-forge.jar",
+        "size": 280116,
+        "sha1": "a2d05f0e70ac59ea44f44642f94c0f99f4e80417",
+        "downloads": [
+          "https://cdn.modrinth.com/data/XbiLGMMU/versions/m0j5CMqc/jupiter-2.3.7-1.20.1-forge.jar"
+        ],
+        "mod_ids": [
+          "jupiter"
+        ],
+        "release_version": "2.3.7-1.20.1-forge",
+        "metadata_version": "2.3.7",
+        "cn": "Jupiter",
+        "title": "Jupiter",
+        "key": "jupiter",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/uranus",
+        "version": "2.2.6",
+        "loader": "forge",
+        "file": "uranus-2.2.6-bugfix.2-1.20.1-forge.jar",
+        "size": 823386,
+        "sha1": "e412a3c61e2ce9c93437adacab291d45d532870e",
+        "downloads": [
+          "https://cdn.modrinth.com/data/3Acxy864/versions/py0cld87/uranus-2.2.6-bugfix.2-1.20.1-forge.jar"
+        ],
+        "mod_ids": [
+          "uranus"
+        ],
+        "release_version": "2.2.6-bugfix.2",
+        "metadata_version": "2.2.6-bugfix.2",
+        "cn": "Uranus",
+        "title": "Uranus",
+        "key": "uranus",
+        "note": ""
+      }
+    ],
+    "1.21.1": [
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/bclib-neoforge",
+        "version": "21.0.33",
+        "loader": "neoforge",
+        "file": "bclib-21.0.33.jar",
+        "size": 2178362,
+        "sha1": "b082449dc8eb22146f78e15ca4216e6fb8ee6d08",
+        "downloads": [
+          "https://cdn.modrinth.com/data/7bdKEtKC/versions/FeNwnxBH/bclib-21.0.33.jar"
+        ],
+        "mod_ids": [
+          "bclib"
+        ],
+        "release_version": "21.0.33",
+        "metadata_version": "21.0.33",
+        "cn": "BCLib (Before Dawn / New Dawn)",
+        "title": "BCLib (Before Dawn / New Dawn)",
+        "key": "bclib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/wunderlib-neoforge",
+        "version": "21.0.12",
+        "loader": "neoforge",
+        "file": "wunderlib-21.0.12.jar",
+        "size": 378847,
+        "sha1": "ad7ce5c8c3c413617376cdbaad3e1dbbb6024fad",
+        "downloads": [
+          "https://cdn.modrinth.com/data/HZmhgdJk/versions/irPnAejT/wunderlib-21.0.12.jar"
+        ],
+        "mod_ids": [
+          "wunderlib"
+        ],
+        "release_version": "21.0.12",
+        "metadata_version": "21.0.12",
+        "cn": "WunderLib (Before Dawn / New Dawn)",
+        "title": "WunderLib (Before Dawn / New Dawn)",
+        "key": "wunderlib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/worldweaver-neoforge",
+        "version": "21.0.37",
+        "loader": "neoforge",
+        "file": "worldweaver-21.0.37.jar",
+        "size": 2238915,
+        "sha1": "66d66327379a911099df1ba82ea00438cc221499",
+        "downloads": [
+          "https://cdn.modrinth.com/data/R8uGDQpB/versions/Vo5Z2GLO/worldweaver-21.0.37.jar"
+        ],
+        "mod_ids": [
+          "wover"
+        ],
+        "release_version": "21.0.37",
+        "metadata_version": "21.0.37",
+        "cn": "WorldWeaver: New Dawn",
+        "title": "WorldWeaver: New Dawn",
+        "key": "worldweaver",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/owo-lib",
+        "version": "0.12.15.6",
+        "loader": "neoforge",
+        "file": "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+        "size": 1223197,
+        "sha1": "3a7f843ce3a4d24f8765a74bc5dde914b316b992",
+        "downloads": [
+          "https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar"
+        ],
+        "mod_ids": [
+          "owo"
+        ],
+        "release_version": "0.12.15.6-beta.1+1.21",
+        "metadata_version": "0.12.15.6-beta.1+1.21",
+        "cn": "oωo (owo-lib)",
+        "title": "oωo (owo-lib)",
+        "key": "owo-lib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/accessories",
+        "version": "1.1.0",
+        "loader": "neoforge",
+        "file": "accessories-neoforge-1.1.0-beta.54+1.21.1.jar",
+        "size": 1086553,
+        "sha1": "0d0b07fa319a9f93c82873f9851ad35e100031f6",
+        "downloads": [
+          "https://cdn.modrinth.com/data/jtmvUHXj/versions/dy9BbDEy/accessories-neoforge-1.1.0-beta.54%2B1.21.1.jar"
+        ],
+        "mod_ids": [
+          "accessories"
+        ],
+        "release_version": "1.1.0-beta.54+1.21.1",
+        "metadata_version": "1.1.0-beta.54+1.21.1",
+        "cn": "Accessories",
+        "title": "Accessories",
+        "key": "accessories",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/architectury-api",
+        "version": "13.0.12",
+        "loader": "neoforge",
+        "file": "architectury-13.0.12-neoforge.jar",
+        "size": 584731,
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+        "downloads": [
+          "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
+        ],
+        "mod_ids": [
+          "architectury"
+        ],
+        "release_version": "13.0.12+neoforge",
+        "metadata_version": "13.0.12",
+        "cn": "Architectury API",
+        "title": "Architectury API",
+        "key": "architectury",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/geckolib",
+        "version": "4.9.6",
+        "loader": "neoforge",
+        "file": "geckolib-neoforge-1.21.1-4.9.6.jar",
+        "size": 639024,
+        "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+        "downloads": [
+          "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar"
+        ],
+        "mod_ids": [
+          "geckolib"
+        ],
+        "release_version": "4.9.6",
+        "metadata_version": "4.9.6",
+        "cn": "GeckoLib",
+        "title": "GeckoLib",
+        "key": "geckolib",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/jupiter",
+        "version": "2.3.7",
+        "loader": "neoforge",
+        "file": "jupiter-2.3.7-1.21.1-neoforge.jar",
+        "size": 278988,
+        "sha1": "569fb484ea5c8e8d690945ad4cd132131a719751",
+        "downloads": [
+          "https://cdn.modrinth.com/data/XbiLGMMU/versions/Jpcw76rq/jupiter-2.3.7-1.21.1-neoforge.jar"
+        ],
+        "mod_ids": [
+          "jupiter"
+        ],
+        "release_version": "2.3.7-1.21.1-neoforge",
+        "metadata_version": "2.3.7",
+        "cn": "Jupiter",
+        "title": "Jupiter",
+        "key": "jupiter",
+        "note": ""
+      },
+      {
+        "source": "modrinth",
+        "project_url": "https://modrinth.com/mod/uranus",
+        "version": "2.4.1",
+        "loader": "neoforge",
+        "file": "uranus-2.4.1-1.21.1-neoforge.jar",
+        "size": 847732,
+        "sha1": "2d689d2d9e5861ea0a382a459fa8fb0a3e4b5091",
+        "downloads": [
+          "https://cdn.modrinth.com/data/3Acxy864/versions/1YdU56pR/uranus-2.4.1-1.21.1-neoforge.jar"
+        ],
+        "mod_ids": [
+          "uranus"
+        ],
+        "release_version": "2.4.1",
+        "metadata_version": "2.4.1",
+        "cn": "Uranus",
+        "title": "Uranus",
+        "key": "uranus",
+        "note": ""
+      }
+    ]
+  }
+}

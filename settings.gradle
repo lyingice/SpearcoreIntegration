@@ -1,0 +1,30 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+        }
+        maven {
+            name = 'ParchmentMC'
+            url = 'https://maven.parchmentmc.org'
+        }
+    }
+    plugins {
+        // 版本与本机已有缓存对齐，见 gradle.properties 顶部说明
+        id 'net.minecraftforge.gradle' version '6.0.54'
+        id 'net.neoforged.moddev' version '2.0.116'
+        id 'org.spongepowered.mixin' version '0.7.38'
+    }
+}
+
+rootProject.name = 'SpearcoreIntegration'
+
+include 'common'
+include 'forge-1.20.1'
+include 'neoforge-1.21.1'

@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "spear",
+        "key": {
+          "#": {
+            "item": "twilightforest:fiery_ingot"
+          },
+          "I": {
+            "item": "minecraft:blaze_rod"
+          }
+        },
+        "pattern": [
+          "  #",
+          " I ",
+          "I  "
+        ],
+        "result": {
+          "item": "spearcore_integration:fiery_spear"
+        }
+      }
+    }
+  ]
+}
