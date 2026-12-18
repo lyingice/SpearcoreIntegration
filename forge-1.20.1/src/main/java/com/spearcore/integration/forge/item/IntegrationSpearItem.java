@@ -1,6 +1,7 @@
 package com.spearcore.integration.forge.item;
 
 import com.spearcore.integration.SpearcoreIntegration;
+import com.spearcore.integration.spear.IntegrationSpears;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.spearcore.init.SpearDamageTypes;
 import net.minecraft.spearcore.init.SpearStats;
@@ -25,6 +26,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.function.Consumer;
+
 @Mod.EventBusSubscriber(modid = SpearcoreIntegration.MOD_ID)
 public final class IntegrationSpearItem extends BaseSpearItem {
 
@@ -34,17 +37,22 @@ public final class IntegrationSpearItem extends BaseSpearItem {
     private static final ThreadLocal<SpearAttack> ACTIVE_ATTACK = new ThreadLocal<>();
 
     private final boolean rubyFire;
+    private final boolean unbreakable;
     private final String spearId;
 
     public IntegrationSpearItem(SpearStats.Stats stats, String spearId) {
         super(stats);
         this.spearId = spearId;
         this.rubyFire = spearId.equals("flaming_ruby_spear");
+        this.unbreakable = switch (spearId) {
+            case "dark_matter_spear", "red_matter_spear", "manaita_spear" -> true;
+            default -> false;
+        };
     }
 
     @Override
     public void attack(LivingEntity attacker, EquipmentSlot slot) {
-        SpearAttack previous = beginAttack(attacker);
+        SpearAttack previous = beginAttack(attacker, false);
         try {
             super.attack(attacker, slot);
         } finally {
@@ -54,7 +62,7 @@ public final class IntegrationSpearItem extends BaseSpearItem {
 
     @Override
     public boolean performStabAttack(LivingEntity attacker, ItemStack stack, EquipmentSlot slot, boolean playSound) {
-        SpearAttack previous = beginAttack(attacker);
+        SpearAttack previous = beginAttack(attacker, false);
         try {
             return super.performStabAttack(attacker, stack, slot, playSound);
         } finally {
@@ -64,7 +72,7 @@ public final class IntegrationSpearItem extends BaseSpearItem {
 
     @Override
     public void onUseTick(Level level, LivingEntity attacker, ItemStack stack, int remainingTicks) {
-        SpearAttack previous = beginAttack(attacker);
+        SpearAttack previous = beginAttack(attacker, true);
         try {
             super.onUseTick(level, attacker, stack, remainingTicks);
         } finally {
@@ -72,9 +80,9 @@ public final class IntegrationSpearItem extends BaseSpearItem {
         }
     }
 
-    private SpearAttack beginAttack(LivingEntity attacker) {
+    private SpearAttack beginAttack(LivingEntity attacker, boolean charge) {
         SpearAttack previous = ACTIVE_ATTACK.get();
-        ACTIVE_ATTACK.set(new SpearAttack(attacker, spearId));
+        ACTIVE_ATTACK.set(new SpearAttack(attacker, spearId, charge));
         return previous;
     }
 
@@ -92,17 +100,44 @@ public final class IntegrationSpearItem extends BaseSpearItem {
                 && !attack.attacker().level().isClientSide() ? attack : null;
     }
 
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBreak) {
+        return unbreakable ? 0 : super.damageItem(stack, amount, entity, onBreak);
+    }
+
+    @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return !unbreakable && super.isEnchantable(stack);
+    }
+
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return !unbreakable && super.isBookEnchantable(stack, book);
+    }
+
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+        return !unbreakable && super.canApplyAtEnchantingTable(stack, enchantment);
+    }
+
     @SubscribeEvent
     public static void adjustSpearDamage(LivingHurtEvent event) {
         SpearAttack attack = activeSpearAttack(event.getSource());
         if (attack == null) {
             return;
         }
-        if (attack.spearId().equals("dragon_spear")) {
+        if (attack.spearId().equals("manaita_spear") && event.getAmount() > 0) {
+            event.setAmount(Math.max(event.getAmount(), IntegrationSpears.MANAITA_DAMAGE));
+        } else if (attack.spearId().equals("dragon_spear")) {
             event.setAmount(event.getAmount() * 1.10F);
         } else if (attack.spearId().equals("knightmetal_spear") && event.getEntity().getArmorValue() > 0) {
             float coverage = event.getEntity().getArmorCoverPercentage();
             event.setAmount(event.getAmount() + (coverage > 0 ? (int) (2 * coverage) : 2));
+        } else if (attack.charge()) {
+            switch (attack.spearId()) {
+                case "dark_matter_spear" -> event.setAmount(event.getAmount() * 1.25F);
+                case "red_matter_spear" -> event.setAmount(event.getAmount() * 1.50F);
+            }
         }
     }
 
@@ -173,6 +208,6 @@ public final class IntegrationSpearItem extends BaseSpearItem {
         }
     }
 
-    private record SpearAttack(LivingEntity attacker, String spearId) {
+    private record SpearAttack(LivingEntity attacker, String spearId, boolean charge) {
     }
 }

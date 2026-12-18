@@ -21,13 +21,10 @@
 
 | Secret | 说明 |
 | --- | --- |
-| `MODRINTH_TOKEN` | Modrinth 个人访问令牌，需要能写入 `spearcore-integration` 项目的版本。在 <https://modrinth.com/settings/pats> 创建。 |
-| `CURSEFORGE_TOKEN` | CurseForge API token，在 <https://legacy.curseforge.com/account/api-tokens>（或 <https://console.curseforge.com/>）获取。 |
-| `CURSEFORGE_PROJECT_ID` | CurseForge 项目的数字 ID（项目创建后，在项目后台或项目 URL 中查看）。 |
+| `MODRINTH_TOKEN` | 能为本项目创建版本的 Modrinth 令牌。在 <https://modrinth.com/settings/pats> 创建。 |
+| `CURSEFORGE_TOKEN` | 能向 CurseForge 项目 `1876733` 上传文件的令牌。在 <https://legacy.curseforge.com/account/api-tokens> 获取。 |
 
-> CurseForge 项目必须先创建好。`publish.yml` 中的 Modrinth 项目 ID 固定为 `jYo0aPnQ`
-> （`spearcore-integration`），SpearCore 依赖的 Modrinth 项目 ID 为 `V8rh24lv`（`spear-core`）；
-> 如果重建项目或迁移仓库，需要同步修改 `publish.yml`。
+在仓库的 Actions **Variables** 中用 `MODRINTH_PROJECT_ID` 指定项目 ID。工作流保留历史默认值 `jYo0aPnQ`，该 ID 当前无法通过公开 API 读取，需用项目维护者账号确认有效性。SpearCore 的依赖项目 ID 为 Modrinth `V8rh24lv`、CurseForge `1560727`。
 
 ### 2. 检查 `gradle.properties`
 
@@ -44,7 +41,7 @@
    - 分别调用 mc-publish 上传：
      - Forge：`loaders=forge`、`game-versions=1.20.1`
      - NeoForge：`loaders=neoforge`、`game-versions=1.21.1`
-   - 两个版本号相同，但各自是独立版本记录；都带 `SpearCore` 必需依赖（Modrinth）和 `client | server` 环境；
+   - 两个版本号相同，各自是独立版本记录。两个平台都标记 SpearCore 为必需依赖，环境为 `client | server`。
    - 如果 Release 勾选了 “Set as a pre-release”，版本类型会上传为 `beta`，否则为 `release`。
 
 ## 手动触发 / 试运行
@@ -64,7 +61,7 @@ python .github/scripts/fetch_spearcore.py --force  # 强制重新下载并校验
 
 ## 说明
 
-- 工作流不会自动创建 GitHub Release 附件，文件只上传到 Modrinth 与 CurseForge。
-- CurseForge 的 SpearCore 依赖关系没有自动配置（缺少其 CurseForge 项目 ID）；如果后续需要，
-  可在 `publish.yml` 的 `dependencies` 中补充 `{curseforge:<id>}` 并去掉 `#(ignore:curseforge)`。
-- 参考模组 jar 只用于本地开发客户端，CI 构建不需要也不会下载它们。
+- 创建 GitHub Release 时添加两端 JAR 附件。工作流负责 Modrinth 与 CurseForge 的版本上传。
+- 平台独立上传。缺少某站凭据时，该站会跳过，工作流结束时会明确报错。补齐凭据后可从同一版本标签手动触发；已有版本时应先核对该站的文件记录。
+- 两站的项目描述支持复制 [English README](README.en.md) 中的联动表和版本内容；项目描述在各站项目编辑页维护。
+- 参考模组 jar 用于本地开发客户端。CI 构建只下载 SpearCore 依赖。

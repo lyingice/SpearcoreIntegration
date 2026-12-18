@@ -20,6 +20,9 @@
     { "id": "spearcore_integration:dragon_spear", "required": false },
     { "id": "spearcore_integration:dragonsteel_fire_spear", "required": false },
     { "id": "spearcore_integration:dragonsteel_ice_spear", "required": false },
-    { "id": "spearcore_integration:dragonsteel_lightning_spear", "required": false }
+    { "id": "spearcore_integration:dragonsteel_lightning_spear", "required": false },
+    { "id": "spearcore_integration:dark_matter_spear", "required": false },
+    { "id": "spearcore_integration:red_matter_spear", "required": false },
+    { "id": "spearcore_integration:manaita_spear", "required": false }
   ]
 }

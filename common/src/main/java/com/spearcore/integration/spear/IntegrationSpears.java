@@ -184,6 +184,32 @@ public final class IntegrationSpears {
             0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F
     );
 
+    public static final String PROJECTE = "projecte";
+    public static final String MANAITA_PLUS_LEGACY = "manaita_plus_legacy";
+
+    public static final SpearMaterial DARK_MATTER = new SpearMaterial(
+            "dark_matter_spear", PROJECTE,
+            4096, 1.05F, 1.5F, 11.0F, 0,
+            SpearRarity.RARE, true, "dark_matter", "netherite",
+            0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F
+    );
+
+    public static final SpearMaterial RED_MATTER = new SpearMaterial(
+            "red_matter_spear", PROJECTE,
+            4096, 1.15F, 1.8F, 15.0F, 0,
+            SpearRarity.EPIC, true, "red_matter", "netherite",
+            0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F
+    );
+
+    public static final float MANAITA_DAMAGE = 1024.0F;
+
+    public static final SpearMaterial MANAITA = new SpearMaterial(
+            "manaita_spear", MANAITA_PLUS_LEGACY,
+            4096, 0.85F, 2.0F, MANAITA_DAMAGE - 1.0F, 0,
+            SpearRarity.EPIC, true, "manaita", "netherite",
+            0.3F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F
+    );
+
     /** 创造栏/注册顺序：按来源模组分组，保留既有 BetterEnd/BetterNether 次序。 */
     public static final List<SpearMaterial> BETTEREND_SPEARS = List.of(THALLASIUM, TERMINITE, AETERNIUM);
     public static final List<SpearTip> BETTEREND_TIPS = List.of(THALLASIUM_TIP, TERMINITE_TIP, AETERNIUM_TIP);

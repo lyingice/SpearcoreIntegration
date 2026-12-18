@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#manaita_plus_legacy:manaita_block_eq",
+      "required": false
+    }
+  ]
+}

@@ -91,52 +91,116 @@ jobs:
       - name: List release jars
         run: ls -lh forge-1.20.1/build/libs/*.jar neoforge-1.21.1/build/libs/*.jar
 
-      - name: Publish Forge 1.20.1
+      - name: Check publishing credentials
+        id: publishing
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        shell: bash
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          for platform in MODRINTH CURSEFORGE; do
+            token_name="${platform}_TOKEN"
+            configured=false
+            if [[ -n "${!token_name}" ]]; then
+              configured=true
+            fi
+            echo "${platform,,}=$configured" >> "$GITHUB_OUTPUT"
+          done
+
+      - name: Publish Forge 1.20.1 to Modrinth
+        if: ${{ !cancelled() && steps.publishing.outputs.modrinth == 'true' }}
         uses: Kira-NT/mc-publish@v3.3.2
         with:
-          modrinth-id: jYo0aPnQ
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID || 'jYo0aPnQ' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: forge-1.20.1/build/libs/spearcore_integration-forge-1.20.1-*.jar
+          files: forge-1.20.1/build/libs/spearcore_integration-forge-1.20.1-${{ steps.meta.outputs.version }}.jar
           name: ${{ steps.meta.outputs.version }} - Forge 1.20.1
           version: ${{ steps.meta.outputs.version }}
           version-type: ${{ steps.meta.outputs.version_type }}
           changelog: ${{ github.event.release.body || format('SpearCore Integration {0}', steps.meta.outputs.version) }}
-          loaders: |
-            forge
+          loaders: forge
           environment: client | server
-          game-versions: |
-            1.20.1
+          game-versions: 1.20.1
           game-version-filter: none
-          dependencies: |
-            spearcore(required){modrinth:V8rh24lv}#(ignore:curseforge)
+          dependencies: spearcore(required){modrinth:V8rh24lv}
           retry-attempts: 2
           retry-delay: 10000
           fail-mode: fail
 
-      - name: Publish NeoForge 1.21.1
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+      - name: Publish Forge 1.20.1 to CurseForge
+        if: ${{ !cancelled() && steps.publishing.outputs.curseforge == 'true' }}
         uses: Kira-NT/mc-publish@v3.3.2
         with:
-          modrinth-id: jYo0aPnQ
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
+          curseforge-id: 1876733
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: neoforge-1.21.1/build/libs/spearcore_integration-neoforge-1.21.1-*.jar
+          files: forge-1.20.1/build/libs/spearcore_integration-forge-1.20.1-${{ steps.meta.outputs.version }}.jar
+          name: ${{ steps.meta.outputs.version }} - Forge 1.20.1
+          version: ${{ steps.meta.outputs.version }}
+          version-type: ${{ steps.meta.outputs.version_type }}
+          changelog: ${{ github.event.release.body || format('SpearCore Integration {0}', steps.meta.outputs.version) }}
+          loaders: forge
+          environment: client | server
+          game-versions: 1.20.1
+          game-version-filter: none
+          dependencies: spearcore(required){curseforge:1560727}
+          retry-attempts: 2
+          retry-delay: 10000
+          fail-mode: fail
+
+      - name: Publish NeoForge 1.21.1 to Modrinth
+        if: ${{ !cancelled() && steps.publishing.outputs.modrinth == 'true' }}
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID || 'jYo0aPnQ' }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: neoforge-1.21.1/build/libs/spearcore_integration-neoforge-1.21.1-${{ steps.meta.outputs.version }}.jar
           name: ${{ steps.meta.outputs.version }} - NeoForge 1.21.1
           version: ${{ steps.meta.outputs.version }}
           version-type: ${{ steps.meta.outputs.version_type }}
           changelog: ${{ github.event.release.body || format('SpearCore Integration {0}', steps.meta.outputs.version) }}
-          loaders: |
-            neoforge
+          loaders: neoforge
           environment: client | server
-          game-versions: |
-            1.21.1
+          game-versions: 1.21.1
           game-version-filter: none
-          dependencies: |
-            spearcore(required){modrinth:V8rh24lv}#(ignore:curseforge)
+          dependencies: spearcore(required){modrinth:V8rh24lv}
           retry-attempts: 2
           retry-delay: 10000
           fail-mode: fail
+
+      - name: Publish NeoForge 1.21.1 to CurseForge
+        if: ${{ !cancelled() && steps.publishing.outputs.curseforge == 'true' }}
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          curseforge-id: 1876733
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: neoforge-1.21.1/build/libs/spearcore_integration-neoforge-1.21.1-${{ steps.meta.outputs.version }}.jar
+          name: ${{ steps.meta.outputs.version }} - NeoForge 1.21.1
+          version: ${{ steps.meta.outputs.version }}
+          version-type: ${{ steps.meta.outputs.version_type }}
+          changelog: ${{ github.event.release.body || format('SpearCore Integration {0}', steps.meta.outputs.version) }}
+          loaders: neoforge
+          environment: client | server
+          game-versions: 1.21.1
+          game-version-filter: none
+          dependencies: spearcore(required){curseforge:1560727}
+          retry-attempts: 2
+          retry-delay: 10000
+          fail-mode: fail
+
+      - name: Report missing publishing credentials
+        if: ${{ !cancelled() && steps.publishing.outcome == 'success' }}
+        shell: bash
+        env:
+          MODRINTH_CONFIGURED: ${{ steps.publishing.outputs.modrinth }}
+          CURSEFORGE_CONFIGURED: ${{ steps.publishing.outputs.curseforge }}
+        run: |
+          missing=0
+          for platform in MODRINTH CURSEFORGE; do
+            configured_name="${platform}_CONFIGURED"
+            if [[ "${!configured_name}" != true ]]; then
+              echo "::error::${platform}_TOKEN is missing. ${platform} uploads were skipped."
+              missing=1
+            fi
+          done
+          exit "$missing"

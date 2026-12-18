@@ -61,6 +61,9 @@ public final class SpearcoreIntegrationItems {
     public static final RegistryObject<Item> IRONWOOD_SPEAR = optionalSpear(IntegrationSpears.IRONWOOD);
     public static final RegistryObject<Item> KNIGHTMETAL_SPEAR = optionalSpear(IntegrationSpears.KNIGHTMETAL);
     public static final RegistryObject<Item> FIERY_SPEAR = optionalSpear(IntegrationSpears.FIERY);
+    public static final RegistryObject<Item> DARK_MATTER_SPEAR = optionalSpear(IntegrationSpears.DARK_MATTER);
+    public static final RegistryObject<Item> RED_MATTER_SPEAR = optionalSpear(IntegrationSpears.RED_MATTER);
+    public static final RegistryObject<Item> MANAITA_SPEAR = optionalSpear(IntegrationSpears.MANAITA);
 
     public static final RegistryObject<CreativeModeTab> SPEARS_TAB = TABS.register("spears", () ->
             CreativeModeTab.builder()
@@ -137,6 +140,9 @@ public final class SpearcoreIntegrationItems {
         addAfter(event, "twilightforest:ironwood_sword", IRONWOOD_SPEAR);
         addAfter(event, "twilightforest:knightmetal_sword", KNIGHTMETAL_SPEAR);
         addAfter(event, "twilightforest:fiery_sword", FIERY_SPEAR);
+        addAfter(event, "projecte:dm_sword", DARK_MATTER_SPEAR);
+        addAfter(event, "projecte:rm_sword", RED_MATTER_SPEAR);
+        addAfter(event, "manaita_plus_legacy:manaita_sword", MANAITA_SPEAR);
 
         addAfter(event, "betterend:thallasium_sword_blade", THALLASIUM_SPEAR_TIP);
         addAfter(event, "betterend:terminite_sword_blade", TERMINITE_SPEAR_TIP);

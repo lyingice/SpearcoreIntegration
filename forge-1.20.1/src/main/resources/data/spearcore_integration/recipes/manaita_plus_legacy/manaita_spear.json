@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "manaita_plus_legacy"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "spear",
+        "pattern": [
+          "  M",
+          " M ",
+          "H  "
+        ],
+        "key": {
+          "M": {
+            "tag": "manaita_plus_legacy:manaita_block_eq"
+          },
+          "H": {
+            "item": "manaita_plus_legacy:manaita_hook"
+          }
+        },
+        "result": {
+          "item": "spearcore_integration:manaita_spear"
+        }
+      }
+    }
+  ]
+}

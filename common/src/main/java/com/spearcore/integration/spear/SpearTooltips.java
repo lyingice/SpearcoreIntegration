@@ -32,6 +32,9 @@ public final class SpearTooltips {
                             : List.of(MAIN_HAND, PIGLIN, ZOMBIFIED_PIGLIN, ENDERMAN);
                 };
             }
+            case "dark_matter_spear" -> List.of(new Line("matter.unbreakable", "GRAY"), new Line(spearId, "DARK_PURPLE"));
+            case "red_matter_spear" -> List.of(new Line("matter.unbreakable", "GRAY"), new Line(spearId, "RED"));
+            case "manaita_spear" -> List.of(new Line(spearId, "GOLD"));
             case "dragonsteel_fire_spear" -> List.of(new Line(spearId, "DARK_RED"));
             case "dragonsteel_ice_spear" -> List.of(new Line(spearId, "AQUA"));
             case "dragonsteel_lightning_spear" -> List.of(new Line(spearId, "DARK_PURPLE"));
