@@ -30,6 +30,24 @@ public final class SpearcoreIntegrationForge {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         SpearcoreIntegrationItems.register(modEventBus);
 
+        // Json Things parses Thing Packs during construct; register the item type now,
+        // and only load its classes when the mod is present.
+        if (ModList.get().isLoaded("jsonthings")) {
+            com.spearcore.integration.forge.compat.jsonthings.JsonThingsCompat.registerItemType();
+        }
+
+        if (System.getProperty("sci.verify") != null) {
+            try {
+                Class.forName("com.spearcore.integration.forge.verify.VerifyBootstrap")
+                        .getMethod("init")
+                        .invoke(null);
+            } catch (ClassNotFoundException ignored) {
+                // Verification sources are only added to development runs.
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Failed to initialize verification harness", e);
+            }
+        }
+
         IntegrationStatus status = SpearcoreIntegration.initialize(new ForgePlatform());
         LOGGER.info("[{}] initialized: {}", SpearcoreIntegration.MOD_NAME, status.describe());
     }

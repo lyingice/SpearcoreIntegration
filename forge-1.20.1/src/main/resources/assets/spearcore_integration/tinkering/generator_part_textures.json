@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {
+      "path": "spearcore_integration:item/tinkers_spear_head",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_blade",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_blade_broken",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_handle",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_rear_handle",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_blade_held",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_blade_broken_held",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_handle_held",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "spearcore_integration:item/tinkers_spear_rear_handle_held",
+      "stat_type": "tconstruct:handle"
+    }
+  ]
+}

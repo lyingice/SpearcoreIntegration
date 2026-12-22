@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "spearcore_integration:tinkers_spear_head",
+  "pattern_item": {
+    "tag": "tconstruct:casts/sand"
+  },
+  "result": "spearcore_integration:tinkers_spear_head_sand_cast",
+  "title_key": "tconstruct:sand_cast",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "demo_pack:test_spear",
+      "required": false
+    },
+    {
+      "id": "demo_pack:test_spear_light",
+      "required": false
+    }
+  ]
+}

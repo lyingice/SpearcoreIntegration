@@ -1,0 +1,129 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "forge:item/default",
+  "gui_light": "front",
+  "large": true,
+  "large_offset": [
+    -8,
+    8
+  ],
+  "textures": {
+    "head": "spearcore_integration:item/tinkers_spear_blade",
+    "handle": "spearcore_integration:item/tinkers_spear_handle",
+    "rear_handle": "spearcore_integration:item/tinkers_spear_rear_handle",
+    "large_head": "spearcore_integration:item/tinkers_spear_blade_held",
+    "large_handle": "spearcore_integration:item/tinkers_spear_handle_held",
+    "large_rear_handle": "spearcore_integration:item/tinkers_spear_rear_handle_held"
+  },
+  "parts": [
+    {
+      "name": "head",
+      "index": 0
+    },
+    {
+      "name": "handle",
+      "index": 1
+    },
+    {
+      "name": "rear_handle",
+      "index": 2
+    }
+  ],
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        90,
+        -35
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        -90,
+        35
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        5,
+        270,
+        -40
+      ],
+      "translation": [
+        0,
+        2,
+        2
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        5,
+        -270,
+        40
+      ],
+      "translation": [
+        0,
+        2,
+        2
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.5
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.5,
+        0.5,
+        1
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "tconstruct:broken": 1
+      },
+      "model": "spearcore_integration:item/tinkers_spear_broken"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:table_casting_composite",
+  "item_cost": 2,
+  "result": "spearcore_integration:tinkers_spear_head",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

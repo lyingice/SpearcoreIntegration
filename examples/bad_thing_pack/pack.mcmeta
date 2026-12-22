@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "SpearCore Integration negative validation fixture (expected to be rejected)",
+    "pack_format": 15
+  }
+}

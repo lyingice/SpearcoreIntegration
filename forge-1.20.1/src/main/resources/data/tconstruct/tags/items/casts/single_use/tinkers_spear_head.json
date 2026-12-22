@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "spearcore_integration:tinkers_spear_head_sand_cast",
+      "required": false
+    },
+    {
+      "id": "spearcore_integration:tinkers_spear_head_red_sand_cast",
+      "required": false
+    }
+  ]
+}

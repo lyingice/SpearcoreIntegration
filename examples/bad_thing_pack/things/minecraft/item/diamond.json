@@ -1,0 +1,8 @@
+{
+  "type": "spearcore_integration:spear",
+  "max_damage": 123,
+  "spear": {
+    "attack_damage_bonus": 9.0,
+    "charge_damage_multiplier": 2.0
+  }
+}

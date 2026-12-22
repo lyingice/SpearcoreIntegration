@@ -93,3 +93,17 @@ description="${mod_description}"
     versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="tconstruct"
+    mandatory=false
+    versionRange="[3.12.1.231,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jsonthings"
+    mandatory=false
+    versionRange="[0.9.13,)"
+    ordering="AFTER"
+    side="BOTH"

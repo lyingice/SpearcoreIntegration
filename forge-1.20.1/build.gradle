@@ -15,29 +15,42 @@ java {
     }
 }
 
+// 仅开发验证用的附加源码集：不进入生产 JAR，不参与发布；runClient/runServer 以 verifyMode 触发。
+sourceSets {
+    verify {
+        java.srcDir 'src/verify/java'
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += output + sourceSets.main.output + configurations.runtimeClasspath
+    }
+}
+
+def runDirectory = project.hasProperty('runDir') ? project.file(project.findProperty('runDir')) : project.file('run')
+
 minecraft {
     mappings channel: 'official', version: mc_1201
     copyIdeResources = true
 
     runs {
         client {
-            workingDirectory project.file('run')
+            workingDirectory runDirectory
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
             mods {
                 spearcore_integration {
                     source sourceSets.main
+                    source sourceSets.verify
                 }
             }
         }
 
         server {
-            workingDirectory project.file('run')
+            workingDirectory runDirectory
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
             mods {
                 spearcore_integration {
                     source sourceSets.main
+                    source sourceSets.verify
                 }
             }
         }
@@ -62,11 +75,22 @@ def referenceModDirs = [
         rootProject.file('reference/mods/1.20.1'),
         rootProject.file('reference/deps/1.20.1')
 ]
+def referenceProfile = (project.findProperty('referenceProfile') ?: 'all').toString().toLowerCase()
 def referenceModJars = referenceModDirs.findAll { it.isDirectory() }.collectMany { dir ->
     fileTree(dir) {
         include '*.jar'
         exclude 'aether-1.20.1-*-neoforge.jar'
     }.files
+}.findAll { jar ->
+    def name = jar.name.toLowerCase()
+    switch (referenceProfile) {
+        case 'all': return true
+        case 'none': return false
+        case 'tinkers': return name.contains('tconstruct') || name.startsWith('mantle')
+        case 'jsonthings': return name.contains('jsonthings')
+        case 'both': return name.contains('tconstruct') || name.startsWith('mantle') || name.contains('jsonthings')
+        default: return true
+    }
 }.sort { it.name }
 
 configurations {
@@ -90,6 +114,13 @@ dependencies {
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
+    // 可选联动编译依赖：从上游仓库解析，不依赖本机 reference 目录，也不会打进发布 JAR。
+    // Tinkers' Construct 3.12.1.231（Modrinth Maven）与 Mantle 1.11.128（Tinkers 自带前置）
+    compileOnly fg.deobf("maven.modrinth:tinkers-construct:${tinkers_1201_version}")
+    compileOnly fg.deobf("maven.modrinth:mantle:${mantle_1201_version}")
+    // Json Things 0.9.13（CurseForge 541617 / 文件 7949740，CurseMaven 坐标）
+    compileOnly fg.deobf("curse.maven:json-things-${jsonthings_curse_project}:${jsonthings_curse_file}")
+
     // 参考模组和前置需要反混淆后才能进 Forge 开发客户端
     referenceModJars.each { jar ->
         referenceMods fg.deobf("local:${jar.name.substring(0, jar.name.length() - 4)}:1.0")
@@ -105,6 +136,15 @@ tasks.matching { it.name == 'runClient' }.configureEach {
 if (project.hasProperty('withReferenceServer')) {
     tasks.matching { it.name == 'runServer' }.configureEach {
         classpath += configurations.referenceMods
+    }
+}
+
+tasks.matching { it.name == 'runClient' || it.name == 'runServer' }.configureEach {
+    dependsOn tasks.named('verifyClasses')
+    if (project.hasProperty('verifyMode')) {
+        systemProperty 'sci.verify', project.findProperty('verifyMode')
+        systemProperty 'sci.verifyOut', project.file('build/verify-results').absolutePath
+        systemProperty 'sci.verifyRunDir', runDirectory.absolutePath
     }
 }
 

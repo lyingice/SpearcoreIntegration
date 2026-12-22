@@ -1,0 +1,68 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:part_stats",
+      "parts": [
+        "spearcore_integration:tinkers_spear_head",
+        "tconstruct:tool_handle",
+        "tconstruct:tool_handle"
+      ],
+      "primary_part": 0
+    },
+    {
+      "type": "tconstruct:default_materials",
+      "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "type": "tconstruct:base_stats",
+      "stats": {
+        "tconstruct:attack_damage": 1.5,
+        "tconstruct:attack_speed": 1.2
+      }
+    },
+    {
+      "type": "tconstruct:multiply_stats",
+      "multipliers": {
+        "tconstruct:attack_damage": 0.85,
+        "tconstruct:mining_speed": 0.25
+      }
+    },
+    {
+      "type": "spearcore_integration:head_charge",
+      "materials": {
+        "tconstruct:wood": 0.8,
+        "tconstruct:rock": 0.9,
+        "tconstruct:flint": 1.1,
+        "tconstruct:bone": 0.9,
+        "tconstruct:copper": 1.05,
+        "tconstruct:cobalt": 1.2,
+        "tconstruct:manyullyn": 1.1,
+        "tconstruct:hepatizon": 1.15
+      }
+    },
+    {
+      "type": "tconstruct:modifier_slots",
+      "slots": {
+        "abilities": 1,
+        "upgrades": 3
+      }
+    },
+    {
+      "type": "tconstruct:fixed_material_name",
+      "index": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:tool_building",
+  "result": "spearcore_integration:tinkers_spear",
+  "result_count": 1,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "spearcore_integration:spear",
+  "max_stack_size": 1,
+  "max_damage": 180,
+  "group": "minecraft:combat",
+  "spear": {
+    "attack_damage_bonus": 3.5,
+    "charge_damage_multiplier": 0.8
+  }
+}

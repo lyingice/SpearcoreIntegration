@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_head",
+      "sprite": "spearcore_integration:item/tinkers_spear_head_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_blade",
+      "sprite": "spearcore_integration:item/tinkers_spear_blade_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_blade_broken",
+      "sprite": "spearcore_integration:item/tinkers_spear_blade_broken_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_handle",
+      "sprite": "spearcore_integration:item/tinkers_spear_handle_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_rear_handle",
+      "sprite": "spearcore_integration:item/tinkers_spear_rear_handle_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_blade_held",
+      "sprite": "spearcore_integration:item/tinkers_spear_blade_held_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_blade_broken_held",
+      "sprite": "spearcore_integration:item/tinkers_spear_blade_broken_held_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_handle_held",
+      "sprite": "spearcore_integration:item/tinkers_spear_handle_held_tconstruct_unknown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "spearcore_integration:item/tinkers_spear_rear_handle_held",
+      "sprite": "spearcore_integration:item/tinkers_spear_rear_handle_held_tconstruct_unknown"
+    }
+  ]
+}
