@@ -3,7 +3,6 @@ package com.spearcore.integration.forge.compat.tinkers;
 import com.spearcore.integration.SpearcoreIntegration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -42,9 +41,9 @@ public final class TinkersCompat {
     private TinkersCompat() {
     }
 
-    public static synchronized RegistryObject<Item> init(IEventBus modEventBus, DeferredRegister<Item> items) {
+    public static synchronized void init(IEventBus modEventBus, DeferredRegister<Item> items) {
         if (initialized) {
-            return item;
+            return;
         }
         initialized = true;
         SpearHeadChargeModule.register();
@@ -60,18 +59,6 @@ public final class TinkersCompat {
         modEventBus.addListener(EventPriority.LOWEST, TinkersCompat::addToCreativeTab);
         DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> TinkersSpearClient.registerClient(modEventBus, item));
-        return item;
-    }
-
-    public static ItemStack displayStack() {
-        if (item == null) {
-            return ItemStack.EMPTY;
-        }
-        Item value = item.get();
-        if (value instanceof IModifiableDisplay display) {
-            return display.getRenderTool();
-        }
-        return value.getDefaultInstance();
     }
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {

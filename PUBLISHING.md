@@ -28,7 +28,7 @@
 
 ### 2. 检查 `gradle.properties`
 
-发布版本号来自 `mod_version`。`publish.yml` 会校验 Release 标签与它一致（标签可以写 `v0.1.0` 或 `0.1.0`）。
+双端同步发布使用 `mod_version`，Release 标签为 `v<mod_version>`。仅发布 Forge 补丁时，在 `forge_mod_version` 填写 Forge 版本，Release 标签用 `v<forge_mod_version>-forge`，例如 `v0.3.1-forge`，只附 Forge JAR。此标签触发的工作流只构建并上传 Forge，不修改 NeoForge 版本。恢复双端同号发布时，移除 `forge_mod_version` 或将它设为与 `mod_version` 一致。
 
 ## 发布流程
 

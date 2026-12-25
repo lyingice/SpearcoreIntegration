@@ -4,7 +4,8 @@ plugins {
     id 'org.spongepowered.mixin'
 }
 
-version = "${mc_1201}-${mod_version}"
+def forgeModVersion = providers.gradleProperty('forge_mod_version').getOrElse(mod_version)
+version = "${mc_1201}-${forgeModVersion}"
 base {
     archivesName = 'spearcore_integration-forge'
 }
@@ -151,7 +152,7 @@ tasks.matching { it.name == 'runClient' || it.name == 'runServer' }.configureEac
 def resourceProperties = [
         mod_id                 : mod_id,
         mod_name               : mod_name,
-        mod_version            : mod_version,
+        mod_version            : forgeModVersion,
         mod_license            : mod_license,
         mod_authors            : mod_authors,
         mod_description        : mod_description,

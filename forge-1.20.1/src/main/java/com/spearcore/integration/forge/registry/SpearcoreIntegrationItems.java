@@ -65,22 +65,12 @@ public final class SpearcoreIntegrationItems {
     public static final RegistryObject<Item> RED_MATTER_SPEAR = optionalSpear(IntegrationSpears.RED_MATTER);
     public static final RegistryObject<Item> MANAITA_SPEAR = optionalSpear(IntegrationSpears.MANAITA);
 
-    /** Optional Tinkers' Construct modular spear; null unless tconstruct is installed. */
-    public static RegistryObject<Item> TINKERS_SPEAR;
-
     public static final RegistryObject<CreativeModeTab> SPEARS_TAB = TABS.register("spears", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.spearcore_integration.spears"))
                     .icon(() -> new ItemStack(SpearCoreItems.NETHERITE_SPEAR.get()))
-                    .displayItems((parameters, output) -> {
-                        DISPLAY_ITEMS.forEach(item -> output.accept(item.get().getDefaultInstance()));
-                        if (TINKERS_SPEAR != null) {
-                            ItemStack display = com.spearcore.integration.forge.compat.tinkers.TinkersCompat.displayStack();
-                            if (!display.isEmpty()) {
-                                output.accept(display, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-                            }
-                        }
-                    })
+                    .displayItems((parameters, output) ->
+                            DISPLAY_ITEMS.forEach(item -> output.accept(item.get().getDefaultInstance())))
                     .build()
     );
 
@@ -127,7 +117,7 @@ public final class SpearcoreIntegrationItems {
         // Register the optional Tinkers item only when its mod is present; classes in the
         // compat package are not loaded otherwise.
         if (ModList.get().isLoaded("tconstruct")) {
-            TINKERS_SPEAR = com.spearcore.integration.forge.compat.tinkers.TinkersCompat.init(modEventBus, ITEMS);
+            com.spearcore.integration.forge.compat.tinkers.TinkersCompat.init(modEventBus, ITEMS);
         }
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);
